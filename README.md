@@ -20,3 +20,29 @@ samples <- tribble(
 )
 Pulled data from three samples that were untreated and 3 samples(mouse) that were given 14 days under bleomycin. 
 
+# Repository contents
+
+(GSE280003/My pipeline analysis.ipynb](<GSE280003/My pipeline analysis.ipynb>) my code to generate output
+(GSE280003/results_GSE280003/](GSE280003/results_GSE280003/) My outputs, the volcano plot, also the genome-wide results (`all_genes.tsv.gz`), and the four-marker results (`four_markers.tsv`)
+(sample_qc.tsv](GSE280003/results_GSE280003/sample_qc.tsv) These are QC measurements for the sample, also record how much cells are retained
+(input_checksums.tsv](GSE280003/results_GSE280003/input_checksums.tsv) MD5 checksums for the 6*3 files
+(sessionInfo.txt](GSE280003/results_GSE280003/sessionInfo.txt) Records of R and package versions used
+(GSE280003/conversation_log.pdf](GSE280003/conversation_log.pdf) My gruelling dialogue with Chatgpt
+
+# Run the analysis in cocalc
+1.view terminal
+2. run: git clone https://github.com/zhu17-cloud/biom5350-seq-tools.git  in terminal
+3. open `biom5350-seq-tools/GSE280003/My pipeline analysis.ipynb`, set kernal to R
+4. I used  R 4.5.2, Seurat 5.5.1, tidyverse 2.0.0, and DESeq2 1.50.2.
+
+
+# Analysis Rationale
+This is psuedobulk analysis. Basically use seurat to filter out cells with above 15 percent mitochondrial counts (basically followed what king et al. did here for QC) 
+Cells had at 1000 total counts along with 500 genes. I then summed raw gene counts across the retained cells within each sample to produce six pseudobulk profiles.
+Then I used Deseq2 to get cells of at least 10 counts. I used a two-sided Wald test(divides the estimated \(\log _{2}\) fold change by its standard error (lfcSE) to get a z-statistic, then computes a two-tailed p-value against a standard normal distribution). I had Benjamini–Hochberg adjustment to make sure adjusted p-values never decrease as raw p-values rise. Also false discovery rate was kept at 5 percent. 
+
+# limitations
+Didn't bother to seperate resident and migrated populations although they could have very distinctive phenotypes. Thinking back on this, not doing this was kind of a waste, because why bother to use scRNA seq data when I could have used bulk RNA. 
+
+
+
