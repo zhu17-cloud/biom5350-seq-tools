@@ -34,6 +34,8 @@ Pulled data from three samples that were untreated and 3 samples(mouse) that wer
 
 (GSE280003/conversation_log.pdf](GSE280003/conversation_log.pdf) My gruelling dialogue with Chatgpt
 
+(GSE280003/conversation_log.pdf](GSE280003/implementation plan.md) My implementation of AI
+
 # Run the analysis in cocalc
 1.view terminal
 2. run: git clone https://github.com/zhu17-cloud/biom5350-seq-tools.git  in terminal
