@@ -1,0 +1,46 @@
+# Implementation plan for the AI coding assistant
+
+My scientific question:  Do airspace macrophages show the same four gene-expression changes after bleomycin lung injury that Cardoso et al. observed in a macrophage population in early Kras-driven lung tumors?
+
+The hypothesis:  Msr1, Cdh1, and Ch25h and lower H2-Ab1. Then I am using King et al.’s injury dataset supplies the samples used to test it. 
+
+
+## Project
+
+Write an R notebook that tests whether sorted mouse airspace macrophages collected 14 days after bleomycin injury show the gene expression changes Cardoso et al. reported during early Kras-driven lung tumor development. My predictions relative to untreated day 0 are higher expression of Msr1, Cdh1, and Ch25h and lower expression of H2-Ab1.
+
+## Data
+
+| GEO accession | Organism and tissue | Sequencing platform | Groups and purpose |
+|---|---|---|---|
+| [GSE280003 — King et al.](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280003) | Mouse (Mus musculus), lung, sorted airspace macrophages | Illumina NovaSeq 6000, GPL24247 | Analyze three untreated day-0 samples and three day-14 bleomycin samples. |
+| [GSE316243 — Cardoso et al.](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE316243) | Mouse (Mus musculus), lung, immune/stromal preparation | Illumina NovaSeq 6000, GPL24247 | Use the published Red2Kras versus Confetti comparison to define the four predictions. Only GSE280003 enters the computational analysis. |
+
+Use these exact values when building the sample table and download URLs:
+
+| gsm | condition | prefix |
+|---|---|---|
+| GSM8585418 | Untreated | Homeostasis_D00_AM_rep1 |
+| GSM8585419 | Untreated | Homeostasis_D00_AM_rep2 |
+| GSM8585420 | Untreated | Homeostasis_D00_AM_rep3 |
+| GSM8585487 | Bleomycin | bleo_D14_AM_rep1 |
+| GSM8585488 | Bleomycin | bleo_D14_AM_rep2 |
+| GSM8585489 | Bleomycin | bleo_D14_AM_rep3 |
+
+
+## Implementation steps
+
+1. Select six samples. Download the single-cell RNA counts for three untreated day 0samples and three day14 bleomycin samples from GSE280003. Use the sorted airspace macrophages in both groups.
+2. Check cell quality. Within each sample, remove cells with too few RNA counts, too few detected genes, or too high a fraction of mitochondrial RNA. Record how many cells remain in each sample.
+3. Build one expression profile per sample. For each gene, add up its RNA counts across the retained cells in each sample to do psuedobulk.  Therefore, there are six columns of counts, one per biological sample? Counts should be above 10?
+4. Compare  with DESeq2 to test genes with sufficient counts. For each of the four target genes, report which direction it changed, how large the change was, and whether it met the 5% false discovery rate threshold. Flag any target with too little data to test.
+5. Summarize the four predictions in a table
+6. Create a volcano plot, highlight my genes of interest with adjusted P values.
+
+## Boundaries
+
+- Treat completed files in `data/raw/` as read-only. Never modify, overwrite, or delete them. If an existing file disagrees with its recorded checksum, report the filename and stop before using it.
+- Never commit raw data or raw-data archives to GitHub. Add `/GSE280003/data/raw/` to the repository-root `.gitignore`. Before publishing, check that `git ls-files -- GSE280003/data/raw/` returns no paths.
+- Keep each biological replicate separate. Never pool the three samples in a treatment group into one column or treat individual cells as independent biological replicates.
+- Include all QC-passing cells within the six selected airspace macrophage samples. Interpret the results for the overall sorted population; a change in the proportions of resident and recruited cells could contribute to an expression difference.
+- Keep the four predictions and statistical thresholds fixed. Use unrounded adjusted P values when assessing significance, and report opposite-direction or inconclusive results as observed.
