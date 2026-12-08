@@ -23,10 +23,15 @@ Pulled data from three samples that were untreated and 3 samples(mouse) that wer
 # Repository contents
 
 (GSE280003/My pipeline analysis.ipynb](<GSE280003/My pipeline analysis.ipynb>) my code to generate output
-(GSE280003/results_GSE280003/](GSE280003/results_GSE280003/) My outputs, the volcano plot, also the genome-wide results (`all_genes.tsv.gz`), and the four-marker results (`four_markers.tsv`)
+
+(GSE280003/results_GSE280003/](GSE280003/results_GSE280003/) My outputs, the volcano plot, also the genome-wide results (all_genes.tsv.gz), and the four-marker results(four_markers.tsv)
+
 (sample_qc.tsv](GSE280003/results_GSE280003/sample_qc.tsv) These are QC measurements for the sample, also record how much cells are retained
+
 (input_checksums.tsv](GSE280003/results_GSE280003/input_checksums.tsv) MD5 checksums for the 6*3 files
+
 (sessionInfo.txt](GSE280003/results_GSE280003/sessionInfo.txt) Records of R and package versions used
+
 (GSE280003/conversation_log.pdf](GSE280003/conversation_log.pdf) My gruelling dialogue with Chatgpt
 
 # Run the analysis in cocalc
